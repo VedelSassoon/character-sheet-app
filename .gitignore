@@ -1,0 +1,27 @@
+# --- Local only: personal notes, planning conversations, editor/assistant state ---
+_local/
+.obsidian/
+.claudian/
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+
+# --- Secrets and environment ---
+.env
+.env.*
+
+# --- .NET ---
+bin/
+obj/
+*.user
+TestResults/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
