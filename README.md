@@ -4,7 +4,7 @@ Character sheets, campaign management and rules reference for a sci-fi d20 table
 
 Players manage their characters' stats, inventory and money. Gamemasters run campaigns and invite players. Anyone can browse the game rules and content catalog.
 
-> **Status:** Design phase. Architecture and decisions are documented under [`docs/`](docs/README.md). No application code yet.
+> **Status:** Early development. The solution skeleton and PR checks are in place, with no features yet. Architecture and decisions are documented under [`docs/`](docs/README.md).
 
 ## Features
 
@@ -59,6 +59,17 @@ flowchart LR
 /scripts                  build, test and deploy scripts used by CI
 /docs                     architecture, decisions, security, product
 ```
+
+## Local development
+
+Requires the .NET SDK version in `global.json` and the Node.js version in `src/web/.nvmrc`.
+
+```bash
+dotnet tool restore
+dotnet aspire run      # API, BFF and web client, with a telemetry dashboard. The site is at http://localhost:5200
+```
+
+The PR checks run the same scripts you can run locally: `scripts/dotnet.sh`, `scripts/web.sh`, `scripts/lint.sh` and `scripts/security.sh`. The last two need `shellcheck`, `actionlint`, `gitleaks` and `jq`.
 
 ## Documentation
 

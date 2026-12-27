@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Game.Api/Game.Api.csproj" />
+    <Project Path="src/Game.AppHost/Game.AppHost.csproj" />
+    <Project Path="src/Game.Application/Game.Application.csproj" />
+    <Project Path="src/Game.Bff/Game.Bff.csproj" />
+    <Project Path="src/Game.Domain/Game.Domain.csproj" />
+    <Project Path="src/Game.Infrastructure/Game.Infrastructure.csproj" />
+    <Project Path="src/Game.ServiceDefaults/Game.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Game.Api.IntegrationTests/Game.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Game.ArchitectureTests/Game.ArchitectureTests.csproj" />
+    <Project Path="tests/Game.Bff.Tests/Game.Bff.Tests.csproj" />
+  </Folder>
+</Solution>

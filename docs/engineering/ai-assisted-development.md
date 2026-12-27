@@ -36,7 +36,7 @@ The orchestrating session (an engineer working with Claude Code) plans work, sen
 | `infra-dev` | `infra/` | Read, edit, `terraform fmt/validate`, `init -backend=false`, `tflint` | Terraform. No plan or apply against Azure: CI produces the plan |
 | `pipeline-dev` | `.github/`, `scripts/` | Read, edit, `shellcheck`, `actionlint` | Workflows and scripts |
 | `security-reviewer` | None (read-only) | Read, search, `git diff` | Reviews diffs against [authorization](../security/authorization.md), the [threat model](../security/threat-model.md) and the privacy rules. Reports findings only |
-| `content-author` *(phase 2)* | `content/` | Read, edit | Content entries within the schema. CI validates them |
+| `content-author` *(phase 2, not defined yet)* | `content/` | Read, edit | Content entries within the schema. CI validates them |
 
 **Model selection:** the most capable model for `spec-writer` and `security-reviewer`, the default model for implementers. Adjust based on retrospectives.
 
@@ -52,6 +52,7 @@ flowchart LR
     pr -->|code owner approval| main[main → deploy]
 ```
 
+- A maintainer starts this workflow with `/build-feature <feature>`. The skill makes the main session the orchestrator, and stops for approval of the spec. Without it, the main session may do the work itself.
 - Independent work runs in parallel in separate git worktrees. Two agents never edit the same files at once.
 - **Hand-off contract:** every subagent reports files changed, commands run with their results, anything skipped, and open questions. The orchestrator relies on test output, not on claims.
 
@@ -93,11 +94,13 @@ flowchart LR
 
 | Event | Check |
 |---|---|
-| Before shell commands | Block destructive or credential-using patterns, including wrapped forms such as `sh -c` |
+| Before shell commands | Block destructive or credential-using patterns, including wrapped forms such as `sh -c`. Subagents also can't write files with common shell commands and redirects, and `security-reviewer` can run only read-only Git commands |
 | Before file edits | Path guard per role. For example, implementers can't modify the authorization test suite |
-| At stop | Fast build. Failures are returned to the agent |
+| At stop | Fast build of what changed. Failures are returned to the agent once. Skipped for `test-writer`, whose tests come before the code they call |
 
-If a hook can't tell which subagent is calling, path guards are enforced instead by a CI check on the paths each branch changes.
+The hooks are in `.claude/hooks/`, with tests that run in CI. The paths each role may write to are in `.claude/hooks/roles.mjs`.
+
+The path guard identifies the subagent by the `agent_type` field in the hook input. It sees only the edit tools. The shell guard covers the common ways around it, but it can't catch every program that writes a file, so review the diff.
 
 ### Backstop
 

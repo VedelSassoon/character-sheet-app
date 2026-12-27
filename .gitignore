@@ -25,3 +25,6 @@ dist/
 *.tfstate
 *.tfstate.*
 crash.log
+
+# --- Claude Code worktrees ---
+.claude/worktrees/

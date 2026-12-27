@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "src/Game.AppHost/Game.AppHost.csproj"
+  }
+}
