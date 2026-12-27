@@ -52,6 +52,7 @@ flowchart LR
     pr -->|code owner approval| main[main → deploy]
 ```
 
+- A maintainer starts this workflow with `/build-feature <feature>`. The skill makes the main session the orchestrator, and stops for approval of the spec. Without it, the main session may do the work itself.
 - Independent work runs in parallel in separate git worktrees. Two agents never edit the same files at once.
 - **Hand-off contract:** every subagent reports files changed, commands run with their results, anything skipped, and open questions. The orchestrator relies on test output, not on claims.
 
