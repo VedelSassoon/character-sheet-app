@@ -14,7 +14,7 @@ Every PR, whoever or whatever wrote it, follows this process:
 1. Small and focused. One concern per PR.
 2. The description links the requirement (`FR-…`/`NFR-…`), the feature spec or the ADR.
 3. All quality gates pass.
-4. Reviewed by a code owner (`CODEOWNERS`).
+4. A maintainer reviews the diff before merging. Approval by a code owner (`CODEOWNERS`) becomes required when there's a second maintainer, because GitHub doesn't let authors approve their own PRs.
 
 ## Quality gates (CI on every PR)
 
@@ -69,13 +69,14 @@ Features larger than a single endpoint get a spec at `docs/features/NNN-name.md`
 
 ## Releases
 
-- Every merge to `main` deploys to production ([ADR-0013](../adr/0013-ci-cd-github-actions.md)).
+- Every merge to `main` starts a production deployment, which waits for a maintainer's approval ([ADR-0013](../adr/0013-ci-cd-github-actions.md)).
 - The deployed image is identified by its commit SHA.
 - Rollback means reactivating the previous Container Apps revision. Database changes are never rolled back. They're backward compatible instead.
 
 ## Dependencies
 
-- Dependabot opens weekly updates for NuGet, npm, GitHub Actions and Terraform providers.
+- Dependabot opens weekly updates for NuGet, the .NET SDK, npm, GitHub Actions and Terraform providers (`.github/dependabot.yml`).
+- The CI tools in `scripts/install-ci-tools.sh` are updated by hand, together with their checksums.
 - Lock files are committed: `packages.lock.json`, `package-lock.json`, `.terraform.lock.hcl`.
 
 ## Local-only material

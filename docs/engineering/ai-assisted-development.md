@@ -49,7 +49,7 @@ flowchart LR
     tests --> impl[domain-dev → api-dev → web-dev<br/>in a worktree]
     impl --> review[security-reviewer<br/>+ code review]
     review --> pr[PR + CI gates]
-    pr -->|code owner approval| main[main → deploy]
+    pr -->|maintainer review| main[main → deploy]
 ```
 
 - A maintainer starts this workflow with `/build-feature <feature>`. The skill makes the main session the orchestrator, and stops for approval of the spec. Without it, the main session may do the work itself.
