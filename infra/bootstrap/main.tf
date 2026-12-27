@@ -98,8 +98,8 @@ resource "azurerm_consumption_budget_subscription" "monthly" {
     for_each = {
       actual_1   = { threshold = 20, type = "Actual" }
       forecast_1 = { threshold = 20, type = "Forecasted" }
-      actual_5   = { threshold = 5, type = "Actual" }
-      forecast_5 = { threshold = 5, type = "Forecasted" }
+      actual_5   = { threshold = 100, type = "Actual" }
+      forecast_5 = { threshold = 100, type = "Forecasted" }
     }
     content {
       enabled        = true
