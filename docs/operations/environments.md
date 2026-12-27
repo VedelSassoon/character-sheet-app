@@ -56,8 +56,8 @@ These must exist before the pipeline can run ([ADR-0012](../adr/0012-terraform.m
 |---|---|
 | Repository variables | `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_CLIENT_ID_PLAN`, `AZURE_CLIENT_ID_DEPLOY`, `EXTERNAL_ID_*`, `WEB_HOST`, `API_HOST` (host names are never committed) |
 | Repository secrets | **None** |
-| Environment | `production`: deployments from `main` only |
-| Ruleset on `main` | PR required, required status checks, linear history, no force push, code owner review |
+| Environment | `production`: deployments from `main` only, each approved by a maintainer |
+| Ruleset on `main` | PR required, required status checks on an up-to-date branch, linear history, no force push, no deletion, no bypass. Code owner review is turned on when there's a second maintainer |
 | Security features | Secret scanning with push protection, Dependabot, CodeQL, private vulnerability reporting |
 
 ## Backup and recovery
