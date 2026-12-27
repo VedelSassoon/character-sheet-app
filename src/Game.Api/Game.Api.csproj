@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Game.Application/Game.Application.csproj" />
+    <ProjectReference Include="../Game.Infrastructure/Game.Infrastructure.csproj" />
+    <ProjectReference Include="../Game.ServiceDefaults/Game.ServiceDefaults.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FastEndpoints" />
+  </ItemGroup>
+</Project>

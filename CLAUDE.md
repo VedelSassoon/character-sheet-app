@@ -6,7 +6,7 @@ Character Sheet App: character sheets, campaigns and rules reference for a sci-f
 - TypeScript web client served by an ASP.NET Core backend-for-frontend (BFF) on Container Apps
 - Terraform and GitHub Actions
 
-**Status: design complete; build step 1 (repository, skeleton, PR checks) is next. Work only on tasks a maintainer assigns.**
+**Status: build step 1 (repository, skeleton, PR checks) is in progress. Work only on tasks a maintainer assigns.**
 
 ## Sources of truth
 

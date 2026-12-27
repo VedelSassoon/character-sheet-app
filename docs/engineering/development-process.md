@@ -30,6 +30,17 @@ Every PR, whoever or whatever wrote it, follows this process:
 | Security | CodeQL, dependency audit, secret scanning (push protection + gitleaks), IaC scan |
 | Infrastructure plan | `terraform plan` posted to the PR |
 
+The gates run from `.github/workflows/pr.yml`, through the scripts in `/scripts`. CodeQL and push protection run through the repository's GitHub settings instead. These gates are added together with the code they check:
+
+| Not active yet | Added with |
+|---|---|
+| Testcontainers (SQL Server) in integration tests | The database |
+| Caller-scoped data access tests ([ADR-0019](../adr/0019-caller-scoped-data-access-instead-of-rls.md)) and the `Migrate()` test ([ADR-0007](../adr/0007-ef-core-and-migrations.md)) | The database and the first caller-scoped interface |
+| Contract | The first `/api/v1` endpoint |
+| Content | The content schema |
+| `terraform fmt`, `tflint`, IaC scan and infrastructure plan | The first Terraform code |
+| Coverage report ([ADR-0015](../adr/0015-testing-strategy.md)) | The first feature |
+
 ## Definition of done
 
 - [ ] Acceptance criteria are met, and the tests prove them.

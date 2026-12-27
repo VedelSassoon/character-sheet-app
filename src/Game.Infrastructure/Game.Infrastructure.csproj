@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Game.Application/Game.Application.csproj" />
+  </ItemGroup>
+</Project>
