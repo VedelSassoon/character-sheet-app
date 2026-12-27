@@ -18,7 +18,7 @@ A staging environment isn't planned. If one is added, it promotes the same image
 
 | Resource | SKU / plan | Managed by |
 |---|---|---|
-| Resource group `rg-charsheet-prod` | n/a | Terraform (main) |
+| Resource group `rg-charsheet-prod` | n/a | Terraform (bootstrap), so that `gh-deploy` needs no rights outside it |
 | Container Apps environment `cae-charsheet-prod` | Consumption only, no VNet | Terraform (main) |
 | Container App `ca-charsheet-web-prod` (BFF + web client) | Min 0 / max 1 replicas. External ingress on `<web-host>` | Terraform (main); image set by the pipeline |
 | Container App `ca-charsheet-api-prod` | Min 0 / max 1 replicas. External ingress on `<api-host>` | Terraform (main); image set by the pipeline |
@@ -36,8 +36,9 @@ These must exist before the pipeline can run ([ADR-0012](../adr/0012-terraform.m
 | Resource | Purpose |
 |---|---|
 | Resource group `rg-charsheet-tfstate` + storage account | Terraform remote state. Versioning, soft delete and Entra auth only |
-| Identity `gh-plan` | PR plan. Federated to `pull_request`. Reader + state locking |
-| Identity `gh-deploy` | Deployment. Federated to `environment:production`. Contributor on the app resource group, scoped role-assignment rights, state access |
+| Resource group `rg-charsheet-ci` | Holds the two CI identities |
+| Identity `gh-plan` (`id-charsheet-gh-plan`) | PR plan. Federated to `pull_request`. Reader + state locking |
+| Identity `gh-deploy` (`id-charsheet-gh-deploy`) | Deployment. Federated to `environment:production`. Contributor on the app resource group, state access. May assign only Key Vault Crypto User and Storage Blob Data Contributor, and only to service principals |
 | Entra group `sql-admins` | SQL Entra administrators: the maintainers and `gh-deploy` |
 | Budget alerts | $1 and $5, actual and forecast |
 
