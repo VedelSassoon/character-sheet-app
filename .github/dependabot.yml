@@ -53,3 +53,10 @@ updates:
       actions:
         patterns:
           - '*'
+          
+  - package-ecosystem: terraform
+    directory: /infra/bootstrap
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
